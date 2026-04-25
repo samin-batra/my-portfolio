@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samin Batra - AI Architect & Research Scientist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #b0b0b0;
+            --dark-color: #0a0a0a;
+            --light-color: #1a1a1a;
+            --bg-color: #0f0f0f;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-light: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero .title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero-links a {
+            color: white;
+            margin: 0 15px;
+            font-size: 1.2rem;
+            transition: opacity 0.3s;
+        }
+
+        .hero-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--text-color);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light-color);
+            color: var(--text-color);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 40px;
+            padding-left: 30px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .experience-item h3 {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .experience-item .company {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .experience-item .date {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .experience-item ul {
+            color: var(--text-color);
+        }
+
+        .experience-item ul {
+            margin-top: 15px;
+        }
+
+        .experience-item li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--light-color);
+            color: var(--text-color);
+        }
+
+        .skill-category {
+            margin-bottom: 40px;
+        }
+
+        .skill-category h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* Projects Section */
+        .project-card {
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            color: var(--text-color);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,212,255,0.2);
+        }
+
+        .project-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .project-tags {
+            margin-top: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary-color);
+        }
+
+        /* Education Section */
+        .education-item {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #333;
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .education-item h4 {
+            color: var(--text-color);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .education-item .university {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .education-item .details {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .title {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Navbar dark mode */
+        .navbar-expand-lg .navbar-nav .nav-link {
+            color: var(--text-color) !important;
+        }
+
+        .navbar-expand-lg .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--text-color);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23e0e0e0' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        section#contact {
+            background: var(--light-color) !important;
+        }
+
+        section#contact .container {
+            color: var(--text-color);
+        }
+
+        section#contact a {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top" style="background: var(--card-bg); box-shadow: 0 2px 4px rgba(0,212,255,0.1);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home" style="color: var(--primary-color);">Samin Batra</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Samin Batra</h1>
+            <p class="title">AI Architect & Senior Research Scientist</p>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Building intelligent systems and leading AI-driven innovation</p>
+            <div class="hero-links">
+                <a href="https://www.linkedin.com/in/samin-batra/" target="_blank" title="LinkedIn">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.303,14.365c0.012-0.015,0.023-0.031,0.031-0.048v0.048H17.303z M32,0v32H0V0H32L32,0z M9.925,12.285H5.153v14.354h4.772V12.285z M10.237,7.847c-0.03-1.41-1.035-2.482-2.668-2.482c-1.631,0-2.698,1.072-2.698,2.482c0,1.375,1.035,2.479,2.636,2.479h0.031C9.202,10.326,10.237,9.222,10.237,7.847z M27.129,18.408c0-4.408-2.355-6.459-5.494-6.459c-2.531,0-3.664,1.391-4.301,2.368v-2.032h-4.77c0.061,1.346,0,14.354,0,14.354h4.77v-8.016c0-0.434,0.031-0.855,0.157-1.164c0.346-0.854,1.132-1.746,2.448-1.746c1.729,0,2.418,1.314,2.418,3.246v7.68h4.771L27.129,18.408L27.129,18.408z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/saminbatra" target="_blank" title="GitHub">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://medium.com/@saminbatra" target="_blank" title="Medium">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                        <path d="M2.846 6.887c.03-.295-.083-.586-.303-.784l-2.24-2.7v-.403h6.958l5.378 11.795 4.728-11.795h6.633v.403l-1.916 1.837c-.163.14-.245.37-.213.599v15.072c-.032.229.05.456.213.599l1.88 1.837v.403h-9.412v-.403l1.952-1.902c.19-.19.19-.246.19-.599v-12.087l-5.432 13.795h-.738l-6.313-13.795v9.252c-.052.407.088.817.385 1.114l2.545 3.088v.403H.89v-.403l2.545-3.088c.297-.297.434-.707.38-1.114v-10.777z"/>
+                    </svg>
+                </a>
+                <a href="mailto:saminbatra1@gmail.com" title="Email">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="row">
+                <div class="col-lg-10">
+                    <p>
+                        I'm an AI specialist and researcher with deep expertise in building scalable intelligent systems. My work spans Retrieval-Augmented Generation (RAG), agentic architectures, LLM optimization, and cloud-agnostic infrastructure design. I'm passionate about solving complex problems at the intersection of AI and systems engineering.
+                    </p>
+                    <p>
+                        My experience includes designing and implementing enterprise-grade Gen-AI platforms, developing AI-assisted development tools used by 1,200+ developers, and creating innovative solutions for talent allocation, content analysis, and recommendation systems. I excel in full-stack development, technical architecture, and translating research into production-grade systems.
+                    </p>
+                    <p>
+                        I hold a B.Tech in Computer Science with a Minor in Mathematics from Shiv Nadar University, and a Master's in Business Analytics from the National University of Singapore. Beyond technology, I'm an advocate for data-driven decision making, technical excellence, and continuous learning.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="skill-category">
+                        <h4>AI & Machine Learning</h4>
+                        <div>
+                            <span class="skill-badge">LLM Fine-tuning</span>
+                            <span class="skill-badge">RAG (Retrieval-Augmented Generation)</span>
+                            <span class="skill-badge">Prompt Engineering</span>
+                            <span class="skill-badge">Agentic Architectures</span>
+                            <span class="skill-badge">Deep Learning</span>
+                            <span class="skill-badge">Reinforcement Learning</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Software Development</h4>
+                        <div>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">TypeScript/JavaScript</span>
+                            <span class="skill-badge">Cloud Architecture</span>
+                            <span class="skill-badge">Full-Stack Development</span>
+                            <span class="skill-badge">APIs & Microservices</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="skill-category">
+                        <h4>Cloud & Infrastructure</h4>
+                        <div>
+                            <span class="skill-badge">AWS</span>
+                            <span class="skill-badge">Azure</span>
+                            <span class="skill-badge">GCP</span>
+                            <span class="skill-badge">Docker & Kubernetes</span>
+                            <span class="skill-badge">CI/CD Pipelines</span>
+                            <span class="skill-badge">Infrastructure as Code</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Leadership & Strategy</h4>
+                        <div>
+                            <span class="skill-badge">Team Leadership</span>
+                            <span class="skill-badge">Stakeholder Management</span>
+                            <span class="skill-badge">Product Strategy</span>
+                            <span class="skill-badge">Technical Architecture</span>
+                            <span class="skill-badge">Client Presentations</span>
+                            <span class="skill-badge">Strategic Planning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="project-card">
+                        <h4>Gen-AI Productivity Platform</h4>
+                        <p>
+                            Enterprise-grade Gen-AI platform with orchestration, RAG, agentic capabilities, and web search integration. Successfully transformed from Azure-native to cloud-agnostic architecture, enabling deployment across multiple cloud providers and on-premises infrastructure.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">LLMs</span>
+                            <span class="tag">RAG</span>
+                            <span class="tag">Agents</span>
+                            <span class="tag">Cloud Architecture</span>
+                            <span class="tag">Team Leadership</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="project-card">
+                        <h4>AI-Assisted Code Review Platform</h4>
+                        <p>
+                            Full-featured platform used by 1,200+ developers for intelligent code analysis. Implemented code performance review (Java), integrated fine-tuned LLMs (Starcoder, CodeLlama), built organization-specific guidelines review, and developed MCP servers for automated refactoring.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">LLM Fine-tuning</span>
+                            <span class="tag">MCP Servers</span>
+                            <span class="tag">Agentic Workflows</span>
+                            <span class="tag">Product Development</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="project-card">
+                        <h4>Excel Analysis & Blog Writer</h4>
+                        <p>
+                            Autonomous agent system that analyzes Excel files using code generation, validates findings through web search, and automatically generates blog posts. Featured on LinkedIn, demonstrating novel AI workflow patterns.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Agentic Systems</span>
+                            <span class="tag">Code Generation</span>
+                            <span class="tag">Web Search</span>
+                            <span class="tag">Content Automation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="project-card">
+                        <h4>AI-Powered Project Allocation System</h4>
+                        <p>
+                            Implemented Hospital-Residents matching algorithm to solve complex project allocation across 100+ candidates. Used by GRM team for optimal talent-project matching while considering skills, preferences, and organizational needs.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Matching Algorithms</span>
+                            <span class="tag">Optimization</span>
+                            <span class="tag">Enterprise Systems</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="project-card">
+                        <h4>Employee Engagement Recommendation Engine</h4>
+                        <p>
+                            Content-based filtering system that provides personalized recommendations for an employee engagement platform. Implemented in Python and deployed as scheduled Azure Functions with real-time personalization.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Recommendation Systems</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Azure Functions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="project-card">
+                        <h4>Agentic Newsletter Platform</h4>
+                        <p>
+                            Autonomous newsletter system that monitors credible AI sources, clusters articles using LLM-based approaches, and publishes to both web and email. Deployed as container app job with fully automated publication pipeline.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Agents</span>
+                            <span class="tag">Web Scraping</span>
+                            <span class="tag">LLMs</span>
+                            <span class="tag">Container Apps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h4 style="margin-bottom: 20px; color: var(--text-color);">University Projects (NUS)</h4>
+                </div>
+                <div class="col-lg-4">
+                    <div class="project-card">
+                        <h4>F1 Car Image Recognition</h4>
+                        <p>Computer vision system for identifying and tracking Formula 1 cars using deep learning techniques.</p>
+                        <div class="project-tags">
+                            <span class="tag">Computer Vision</span>
+                            <span class="tag">Deep Learning</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="project-card">
+                        <h4>Data Visualization Dashboard</h4>
+                        <p>Interactive dashboard for analyzing and visualizing complex datasets with real-time updates.</p>
+                        <div class="project-tags">
+                            <span class="tag">Visualization</span>
+                            <span class="tag">Full-Stack</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="project-card">
+                        <h4>Algorithmic Trading (RL)</h4>
+                        <p>Reinforcement learning-based trading solution using Proximal Policy Optimization (PPO) for decision making.</p>
+                        <div class="project-tags">
+                            <span class="tag">Reinforcement Learning</span>
+                            <span class="tag">Finance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="skills" id="education">
+        <div class="container">
+            <h2>Education & Community</h2>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="margin-bottom: 30px; color: var(--text-color);">Education</h4>
+                    <div class="education-item">
+                        <h4>National University of Singapore (NUS)</h4>
+                        <p class="university">Master of Science in Business Analytics</p>
+                        <p class="details">Aug 2022 - Sep 2023 | GPA: 4.45/5</p>
+                        <p class="details" style="margin-top: 8px; font-size: 0.9rem;">Winner of Outstanding Capstone Project; Runner-up at Huawei NUS Innovation Challenge 2023; President of NUS Business Analytics Club</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>Shiv Nadar University</h4>
+                        <p class="university">B.Tech Computer Science with Minor in Mathematics</p>
+                        <p class="details">Aug 2014 - May 2018 | CGPA: 4.1/5</p>
+                        <p class="details" style="margin-top: 8px; font-size: 0.9rem;">Awarded partial scholarship in academics due to strong performance in high school and entrance exams</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h4 style="margin-bottom: 30px; color: var(--text-color);">Involvement</h4>
+                    <div class="education-item">
+                        <h4>Business Analytics Club</h4>
+                        <p class="university">Club Leader</p>
+                        <p class="details">Led initiatives to promote data science and analytics across campus</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>NUS Calisthenics Club</h4>
+                        <p class="university">Member</p>
+                        <p class="details">Active participant in fitness and wellness community</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h4 style="margin-bottom: 20px; color: var(--text-color);">Publications & Content</h4>
+                    <p style="color: var(--text-color);">
+                        📝 <strong>Medium:</strong> Regular articles on Formula 1 analysis with data visualizations and technical insights
+                    </p>
+                    <p style="color: var(--text-color);">
+                        🔗 <strong>LinkedIn:</strong> Thought leadership on AI systems, Gen-AI applications, and engineering practices
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: var(--light-color);">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p style="font-size: 1.1rem; margin-bottom: 30px;">
+                        I'm always interested in discussing AI architectures, technical challenges, and opportunities to create impact through technology. Feel free to reach out!
+                    </p>
+                    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                        <div>
+                            <p style="margin-bottom: 5px;"><strong>Email</strong></p>
+                            <a href="mailto:saminbatra1@gmail.com">saminbatra1@gmail.com</a>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 5px;"><strong>LinkedIn</strong></p>
+                            <a href="https://www.linkedin.com/in/samin-batra/" target="_blank">linkedin.com/in/samin-batra</a>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 5px;"><strong>GitHub</strong></p>
+                            <a href="https://github.com/saminbatra" target="_blank">github.com/saminbatra</a>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 5px;"><strong>Medium</strong></p>
+                            <a href="https://medium.com/@saminbatra" target="_blank">medium.com/@saminbatra</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Samin Batra. All rights reserved.</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">
+                <a href="https://github.com/saminbatra" target="_blank">View on GitHub</a> |
+                <a href="https://www.linkedin.com/in/samin-batra/" target="_blank">LinkedIn</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
